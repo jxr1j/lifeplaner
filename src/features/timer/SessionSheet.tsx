@@ -37,7 +37,7 @@ export function SessionSheet({
     if (!open) return;
     if (session) {
       setDay(session.date);
-      setTime(timeOf(session.start));
+      setTime(session.noTime ? '' : timeOf(session.start));
       setDuration(session.duration);
     } else {
       setDay(date ?? dayKey());

@@ -71,6 +71,7 @@ export function TimerBar() {
         <button
           type="button"
           onClick={() => void requestStopTimer()}
+          aria-label="Timer stoppen"
           className="flex min-h-12 items-center gap-2 rounded-xl bg-zinc-800 px-4 font-semibold active:bg-zinc-700"
         >
           <Square size={16} fill="currentColor" /> Stopp

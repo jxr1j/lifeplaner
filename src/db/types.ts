@@ -60,6 +60,8 @@ export interface TimeSession {
   /** seconds */
   duration: number;
   source: SessionSource;
+  /** manual entry without a start time (start is noon then) */
+  noTime?: boolean;
 }
 
 /** The one running timer. Only the start is stored, the duration is always derived from it. */

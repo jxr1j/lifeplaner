@@ -34,7 +34,9 @@ export function HabitRow(p: HabitRowProps) {
   const color = habitColor(habit);
   const running = p.timer?.habitId === habit.id ? p.timer : undefined;
   const runningSec = running ? timerState(running, p.now).elapsed : 0;
-  const shownValue = value + (running && p.isToday ? runningSec : 0);
+  // a running timer counts for the day it started on
+  const runsToday = !!running && dayKey(running.startedAt) === p.date;
+  const shownValue = value + (runsToday ? runningSec : 0);
   const doneToday = habit.kind !== 'quit' && isDayDone(habit, shownValue);
   // weekly goals: the row counts as done once the week is fulfilled
   const done = habit.kind !== 'quit' && (week ? week.done : doneToday);
@@ -45,7 +47,7 @@ export function HabitRow(p: HabitRowProps) {
     const q = p.quit;
     subtitle = q ? `${sinceLabel(q.days)}${q.longest > q.days ? ` · Rekord ${q.longest} ${q.longest === 1 ? 'Tag' : 'Tage'}` : ''}` : '';
   } else if (week && isWeekly(habit.frequency)) {
-    const live = habit.kind === 'time' && running ? { ...week, value: week.value + runningSec } : week;
+    const live = habit.kind === 'time' && running && weekStart(dayKey(running.startedAt)) === week.monday ? { ...week, value: week.value + runningSec } : week;
     subtitle = weekProgressLabel(habit, live, p.isToday || p.date >= weekStart(dayKey()));
     ratio = live.target > 0 ? live.value / live.target : 0;
   } else if (habit.kind === 'number' || habit.kind === 'time') {

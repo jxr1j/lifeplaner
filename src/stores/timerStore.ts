@@ -84,6 +84,7 @@ export async function addManualSession(
     start: startOf(date, startTime),
     duration: Math.round(durationSec),
     source: 'manual',
+    ...(startTime ? {} : { noTime: true }),
   };
   await database.sessions.add(session);
   return session;
@@ -94,7 +95,13 @@ export async function updateSession(
   patch: { date: DayKey; startTime?: string; duration: number; source?: SessionSource },
   database: LifeDB = db,
 ): Promise<void> {
-  await database.sessions.update(id, { date: patch.date, start: startOf(patch.date, patch.startTime), duration: Math.round(patch.duration) });
+  await database.sessions.where('id').equals(id).modify((s) => {
+    s.date = patch.date;
+    s.start = startOf(patch.date, patch.startTime);
+    s.duration = Math.round(patch.duration);
+    if (patch.startTime) delete s.noTime;
+    else s.noTime = true;
+  });
 }
 
 export async function deleteSession(id: string, database: LifeDB = db): Promise<void> {

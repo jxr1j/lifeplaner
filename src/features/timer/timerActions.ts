@@ -55,12 +55,13 @@ export async function requestStopTimer(): Promise<void> {
 
 /** Starts the stopwatch (or a countdown); a running timer of another habit is saved first. */
 export async function startHabitTimer(habitId: string, countdownSec?: number): Promise<void> {
+  const now = Date.now(); // the moment of the tap
   const running = await getActiveTimer();
-  if (running && running.habitId !== habitId && timerState(running, Date.now()).suspicious) {
+  if (running && running.habitId !== habitId && timerState(running, now).suspicious) {
     // a forgotten timer must be checked before its hours are saved
     await requestStopTimer();
     return;
   }
-  const saved = await startTimer(habitId, db, Date.now(), countdownSec);
+  const saved = await startTimer(habitId, db, now, countdownSec);
   if (saved) await savedToast(saved, 'Gestoppt – ');
 }

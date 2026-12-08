@@ -51,7 +51,7 @@ export function SessionList({ habitId, sessions }: { habitId: string; sessions: 
                     <span className="min-w-0 flex-1">
                       <span className="block">{s.date >= addDays(today, -1) ? relativeDayLabel(s.date, today) : formatShortDay(s.date, today)}</span>
                       <span className="block text-sm text-zinc-500">
-                        {s.source === 'manual' ? src.label : `${formatTime(s.start)} · ${src.label}`}
+                        {s.noTime ? src.label : `${formatTime(s.start)} · ${src.label}`}
                       </span>
                     </span>
                     <span className="font-semibold tabular-nums">{formatDuration(s.duration)}</span>
