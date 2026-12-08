@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Minus, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { Segmented } from '../../components/Segmented';
 import { DurationField, Label, NumberField, PrimaryButton, TextField, inputClass } from '../../components/fields';
 import { HabitIcon } from '../../components/HabitIcon';
@@ -28,9 +28,11 @@ const DEFAULT_EMOJI: Record<HabitKind, string> = { check: '✅', number: '🚶',
 
 export function HabitFormPage() {
   const { id } = useParams();
+  const { key } = useLocation();
   const existing = useLiveQuery(() => (id ? db.habits.get(id) : undefined), [id]);
   if (id && existing === undefined) return null;
-  return <HabitForm key={existing?.id ?? 'new'} habit={existing} />;
+  // a fresh form on every visit, even if React reuses the element during a quick back-and-forth
+  return <HabitForm key={existing?.id ?? key} habit={existing} />;
 }
 
 function HabitForm({ habit }: { habit?: Habit }) {

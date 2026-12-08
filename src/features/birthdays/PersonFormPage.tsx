@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { Label, NumberField, PrimaryButton, TextField, inputClass } from '../../components/fields';
 import { Page } from '../../components/Page';
 import { db } from '../../db/db';
@@ -11,9 +11,10 @@ import { createPerson, updatePerson } from '../../stores/peopleStore';
 
 export default function PersonFormPage() {
   const { id } = useParams();
+  const { key } = useLocation();
   const existing = useLiveQuery(() => (id ? db.people.get(id) : undefined), [id]);
   if (id && existing === undefined) return null;
-  return <PersonForm key={existing?.id ?? 'new'} person={existing} />;
+  return <PersonForm key={existing?.id ?? key} person={existing} />;
 }
 
 function PersonForm({ person }: { person?: Person }) {

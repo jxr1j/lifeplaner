@@ -53,7 +53,7 @@ export default function SettingsPage() {
               aria-label="Ländervorwahl"
               value={settings.countryCode}
               onChange={(e) => void updateSettings({ countryCode: e.target.value.replace(/\D/g, '').slice(0, 4) })}
-              className={`${inputClass} w-24`}
+              className={`${inputClass} w-24!`}
             />
           </div>
         </label>
