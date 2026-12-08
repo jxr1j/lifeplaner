@@ -125,8 +125,10 @@ export interface Settings {
   congratsTemplate: string;
   /** country code used for numbers like 079 …, without "+" */
   countryCode: string;
-  /** birthday alarm on the day, "HH:MM"; empty = off */
+  /** time of the birthday alarms, "HH:MM" */
   birthdayAlarmTime: string;
+  /** alarm on the day itself */
+  birthdayAlarmOnDay: boolean;
   /** second alarm x days before (same time); 0 = off */
   birthdayAlarmDaysBefore: number;
   /** daily "Gewohnheiten abhaken" reminder, "HH:MM" */
@@ -141,6 +143,7 @@ export const DEFAULT_SETTINGS: Settings = {
   congratsTemplate: 'Alles Gute zum Geburtstag, {name}! 🎉',
   countryCode: '41',
   birthdayAlarmTime: '09:00',
+  birthdayAlarmOnDay: true,
   birthdayAlarmDaysBefore: 7,
   habitReminderTime: '21:00',
   keepScreenOn: true,
