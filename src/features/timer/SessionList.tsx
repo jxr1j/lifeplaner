@@ -15,7 +15,7 @@ const SOURCE: Record<SessionSource, { label: string; icon: typeof Timer }> = {
   manual: { label: 'Nachgetragen', icon: Hand },
 };
 
-const PAGE = 30;
+const PAGE = 10;
 
 /** Session history: date, start, duration; tap to edit, swipe to delete. */
 export function SessionList({ habitId, sessions }: { habitId: string; sessions: TimeSession[] }) {

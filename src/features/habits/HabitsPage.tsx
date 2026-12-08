@@ -1,5 +1,5 @@
 import { Archive, ChevronRight, Flame, ListPlus, Plus } from 'lucide-react';
-import { lazy, Suspense, useMemo } from 'react';
+import { lazy, Suspense, useMemo, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { PrimaryButton } from '../../components/fields';
 import { HabitIcon } from '../../components/HabitIcon';
@@ -32,10 +32,6 @@ export function HabitsPage() {
         </IconButton>
       }
     >
-      <Suspense fallback={<div className="h-40" />}>
-        <MoodCard />
-      </Suspense>
-
       {data && active.length === 0 && (
         <EmptyState
           icon={<ListPlus size={48} />}
@@ -46,12 +42,16 @@ export function HabitsPage() {
 
       {active.length > 0 && (
         <>
-          <p className="mt-5 mb-2 px-1 text-sm text-zinc-500">Reihenfolge mit dem Griff links ändern. Antippen zeigt die Statistik.</p>
+          <p className="mt-1 mb-2 px-1 text-sm text-zinc-500">Reihenfolge mit dem Griff links ändern. Antippen zeigt die Statistik.</p>
           <SortableList items={active} onReorder={(items) => void reorderHabits(items.map((h) => h.id))}>
             {(h, _i, handle) => <HabitListRow habit={h} handle={handle} ctx={contexts.get(h.id)} today={today} />}
           </SortableList>
         </>
       )}
+
+      <Suspense fallback={null}>
+        <MoodCard />
+      </Suspense>
 
       {archivedCount > 0 && (
         <Link to="/habits/archive" className="mt-6 flex min-h-12 items-center gap-3 rounded-2xl bg-zinc-900 px-4 text-zinc-300 active:bg-zinc-800">
@@ -64,7 +64,7 @@ export function HabitsPage() {
   );
 }
 
-function HabitListRow({ habit, handle, ctx, today }: { habit: Habit; handle: React.ReactNode; ctx?: HabitContext; today: string }) {
+function HabitListRow({ habit, handle, ctx, today }: { habit: Habit; handle: ReactNode; ctx?: HabitContext; today: string }) {
   let info = '';
   if (ctx) {
     if (habit.kind === 'quit') info = sinceLabel(quitStats(habit, ctx.relapseDates, today).days);
